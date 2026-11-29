@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NIGHTSHIFT // Industrial Physics Lab</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="lab" width="1280" height="720" aria-label="NIGHTSHIFT structural test chamber"></canvas>
+    <header id="topbar">
+      <div class="brand"><span class="brand-mark">N//S</span><div><strong>NIGHTSHIFT</strong><small>STRUCTURAL TEST LAB / BAY 03</small></div></div>
+      <div class="mode-tabs" id="mode-tabs">
+        <button data-mode="bridge" class="active">BRIDGE / LOAD</button>
+        <button data-mode="catapult">CATAPULT</button>
+        <button data-mode="vehicle">VEHICLE</button>
+        <button data-mode="free">FREE LAB</button>
+      </div>
+      <div class="shift"><i></i><span>SHIFT ACTIVE</span><b id="clock">02:13:47</b></div>
+    </header>
+
+    <aside id="briefing">
+      <div class="eyebrow">ACTIVE TEST // <span id="test-number">BR-07</span></div>
+      <h1 id="challenge-title">Span Under Pressure</h1>
+      <p id="challenge-copy">Build a stable crossing, then send the 4.8t crawler across the deck.</p>
+      <div class="objective"><span>OBJECTIVE</span><strong id="objective">Deliver crawler to extraction zone</strong></div>
+      <div class="stat-grid">
+        <div><span>LOAD</span><b id="load-stat">4.8t</b></div>
+        <div><span>PEAK STRESS</span><b id="stress-stat">18%</b></div>
+        <div><span>SUBSTEPS</span><b id="step-stat">6×</b></div>
+      </div>
+    </aside>
+
+    <section id="telemetry">
+      <div class="telemetry-head"><span>LIVE TELEMETRY</span><b id="sim-state">BLUEPRINT</b></div>
+      <canvas id="graph" width="226" height="58"></canvas>
+      <div class="meter"><span>STRUCTURAL LOAD</span><div><i id="load-meter"></i></div><b id="load-value">2.3 kN</b></div>
+      <div class="meter"><span>IMPACT VELOCITY</span><div><i id="speed-meter"></i></div><b id="speed-value">0.0 m/s</b></div>
+      <div class="legend"><span><i class="safe"></i> NOMINAL</span><span><i class="warning"></i> YIELD</span><span><i class="critical"></i> FAILURE</span></div>
+    </section>
+
+    <div id="status-ribbon"><span id="status-icon">◈</span><div><small>TEST STATUS</small><b id="status-text">READY FOR LOAD</b></div></div>
+    <div id="goal-banner"><small>TEST BR-07 COMPLETE</small><strong>PAYLOAD DELIVERED</strong><span>STRUCTURAL INTEGRITY 82% &nbsp;·&nbsp; CLEARANCE 3.4m</span></div>
+    <div id="hint"><b>SNAP 20</b><span>DRAG TO PLACE BEAM</span><kbd>SPACE</kbd><span>RUN / PAUSE</span><kbd>R</kbd><span>REWIND</span></div>
+
+    <nav id="toolbar" aria-label="Build tools">
+      <div class="tool-group">
+        <button data-tool="select" title="Select"><i class="cursor-icon">↖</i><span>SELECT</span><em>1</em></button>
+        <button data-tool="timber" class="active" title="Timber beam"><i class="beam-icon timber"></i><span>TIMBER</span><em>2</em></button>
+        <button data-tool="steel" title="Steel beam"><i class="beam-icon steel"></i><span>STEEL</span><em>3</em></button>
+        <button data-tool="cable" title="Tension cable"><i class="cable-icon"></i><span>CABLE</span><em>4</em></button>
+        <button data-tool="joint" title="Pin joint"><i class="joint-icon"></i><span>HINGE</span><em>5</em></button>
+        <button data-tool="wheel" title="Rubber wheel"><i class="wheel-icon"></i><span>WHEEL</span><em>6</em></button>
+        <button data-tool="thruster" title="Thruster"><i class="thruster-icon">➤</i><span>THRUSTER</span><em>7</em></button>
+        <button data-tool="delete" title="Cut tool"><i class="cut-icon">╱</i><span>CUT</span><em>8</em></button>
+      </div>
+      <div class="sim-controls">
+        <button id="rewind"><i>↶</i><span>REWIND</span></button>
+        <button id="load-test"><i>▣</i><span>ADD LOAD</span></button>
+        <button id="run" class="run"><i id="run-icon">▶</i><span id="run-label">RUN TEST</span></button>
+      </div>
+    </nav>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

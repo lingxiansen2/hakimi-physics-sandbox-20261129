@@ -1,0 +1,6 @@
+[
+  { "name": "1-contraption.jpg", "query": "?shot=contraption&seed=17" },
+  { "name": "2-collapse.jpg", "query": "?shot=collapse&seed=17" },
+  { "name": "3-blueprint.jpg", "query": "?shot=blueprint&seed=17" },
+  { "name": "4-goal.jpg", "query": "?shot=goal&seed=17" }
+]
